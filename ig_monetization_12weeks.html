@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IG 變現 12 週陪跑計畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f7f3ed;
+    --navy: #0e1720;
+    --navy-mid: #1a2a3a;
+    --navy-soft: #243447;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --gold-pale: #f5edd8;
+    --text-main: #1a1a1a;
+    --text-sub: #5a5a5a;
+    --phase1: #e8e6f8;
+    --phase1-text: #3a3080;
+    --phase2: #d8f0e8;
+    --phase2-text: #1a5c40;
+    --phase3: #fce8c8;
+    --phase3-text: #7a4010;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--text-main);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 64px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,169,110,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    color: white;
+    margin-bottom: 16px;
+  }
+  .hero-title span {
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.9;
+  }
+  .hero-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px auto;
+    opacity: 0.6;
+  }
+
+  /* Phases summary bar */
+  .phases-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 720px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(201,169,110,0.2);
+    padding-top: 32px;
+    gap: 0;
+  }
+  .phase-item {
+    text-align: center;
+    padding: 0 12px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .phase-item:last-child { border-right: none; }
+  .phase-number {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .phase-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    color: white;
+    font-weight: 300;
+    margin-bottom: 4px;
+  }
+  .phase-weeks {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* Main content */
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  /* Phase section */
+  .phase-section {
+    margin-bottom: 48px;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .phase-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+  .phase-tag-label {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-main);
+  }
+  .phase-tag-weeks {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-left: auto;
+    letter-spacing: 0.05em;
+  }
+
+  /* Week card */
+  .week-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 16px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .week-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    border-color: rgba(0,0,0,0.12);
+  }
+  .week-card.open {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(201,169,110,0.15);
+  }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .week-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+  .week-title-wrap { flex: 1; }
+  .week-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-main);
+    line-height: 1.4;
+  }
+  .week-tag-inline {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  .chevron {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s;
+  }
+  .week-card.open .chevron { transform: rotate(90deg); }
+  .chevron svg { width: 12px; height: 12px; opacity: 0.4; }
+
+  .week-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    margin: 0 20px;
+  }
+  .week-card.open .week-body { display: block; }
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 16px;
+  }
+  @media (max-width: 520px) {
+    .body-grid { grid-template-columns: 1fr; gap: 12px; }
+  }
+  .body-cell { }
+  .cell-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+    opacity: 0.7;
+  }
+  .cell-val {
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .body-cell.full { grid-column: 1 / -1; }
+
+  .checkpoint-bar {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    grid-column: 1 / -1;
+  }
+
+  /* Phase colors */
+  .p1-tag { background: var(--phase1); color: var(--phase1-text); }
+  .p1-badge { background: var(--phase1); color: var(--phase1-text); }
+  .p1-inline { background: var(--phase1); color: var(--phase1-text); }
+  .p1-check { background: var(--phase1); color: var(--phase1-text); }
+
+  .p2-tag { background: var(--phase2); color: var(--phase2-text); }
+  .p2-badge { background: var(--phase2); color: var(--phase2-text); }
+  .p2-inline { background: var(--phase2); color: var(--phase2-text); }
+  .p2-check { background: var(--phase2); color: var(--phase2-text); }
+
+  .p3-tag { background: var(--phase3); color: var(--phase3-text); }
+  .p3-badge { background: var(--phase3); color: var(--phase3-text); }
+  .p3-inline { background: var(--phase3); color: var(--phase3-text); }
+  .p3-check { background: var(--phase3); color: var(--phase3-text); }
+
+  /* Footer note */
+  .footer-note {
+    text-align: center;
+    padding: 32px 20px 48px;
+    border-top: 1px solid rgba(0,0,0,0.07);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .footer-gold {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* Animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .phase-section {
+    animation: fadeUp 0.5s ease both;
+  }
+  .phase-section:nth-child(1) { animation-delay: 0.05s; }
+  .phase-section:nth-child(2) { animation-delay: 0.15s; }
+  .phase-section:nth-child(3) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">身心靈療癒師專屬</div>
+  <h1 class="hero-title">IG 變現 <span>12 週</span>陪跑計畫</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">
+    從「有在發文」到「有人主動來問你」<br>
+    每一週都有清楚的方向、作業與陪跑支持
+  </p>
+  <div class="phases-bar" style="margin-top:40px;">
+    <div class="phase-item">
+      <div class="phase-number">階段一</div>
+      <div class="phase-name">定位打地基</div>
+      <div class="phase-weeks">Week 1 – 4</div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-number">階段二</div>
+      <div class="phase-name">信任感建立</div>
+      <div class="phase-weeks">Week 5 – 8</div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-number">階段三</div>
+      <div class="phase-name">變現啟動</div>
+      <div class="phase-weeks">Week 9 – 12</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- PHASE 1 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-tag p1-tag">階段一</span>
+      <span class="phase-tag-label">定位打地基</span>
+      <span class="phase-tag-weeks">Week 1 – 4</span>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p1-badge">W1</div>
+        <div class="week-title-wrap">
+          <div class="week-title">釐清你是誰、你服務誰</div>
+          <span class="week-tag-inline p1-inline">定位</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">釐清療癒師身分定位、找到理想客戶輪廓、整理現有 IG 帳號的問題所在</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">填寫「我是誰」定位問卷表，並截圖現有 IG 主頁一起分析</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">拆解她現有的貼文，找出「有在說話但沒在說給誰聽」的問題</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p1-badge">W2</div>
+        <div class="week-title-wrap">
+          <div class="week-title">改造主頁 Bio + 帳號結構</div>
+          <span class="week-tag-inline p1-inline">定位</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">撰寫吸引理想客戶的 Bio、設定帳號關鍵字、規劃限動精選集架構</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">完成新版 Bio 草稿，設計 3 個精選集封面（提供模板）</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">一起討論 Bio 修改方向，確保清楚傳達服務價值</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p1-badge">W3</div>
+        <div class="week-title-wrap">
+          <div class="week-title">了解貼文邏輯：什麼內容才能變現</div>
+          <span class="week-tag-inline p1-inline">內容策略</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">認識四種內容類型（吸粉 / 信任 / 轉換 / 維繫），找到療癒師最適合的內容發展方向</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">盤點過去 10 篇貼文各屬於哪種類型，擬出下週內容題目清單</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">教她看懂自己帳號的「轉換缺口」在哪裡</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p1-badge">W4</div>
+        <div class="week-title-wrap">
+          <div class="week-title">建立每週內容節奏</div>
+          <span class="week-tag-inline p1-inline">內容策略</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">設定適合她的每週發文頻率，建立可持續執行的內容生產 SOP</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">完成第一份「週內容計畫表」，並實際發出 1 篇療癒類貼文</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">陪她完成第一篇「有意識」的貼文，確認文案邏輯沒有問題</div>
+          </div>
+          <div class="body-cell full checkpoint-bar p1-check">
+            ✦ 第一階段驗收：帳號主頁改造完成，可清楚說出自己的服務對象與客戶痛點
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-tag p2-tag">階段二</span>
+      <span class="phase-tag-label">信任感建立</span>
+      <span class="phase-tag-weeks">Week 5 – 8</span>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p2-badge">W5</div>
+        <div class="week-title-wrap">
+          <div class="week-title">說故事的方式：個人品牌感建立</div>
+          <span class="week-tag-inline p2-inline">信任</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">療癒師如何用親身經歷說出讓人共鳴的故事，學習情緒共鳴文案框架</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">寫出 1 篇「我自己也曾經⋯⋯後來我⋯⋯」個人故事貼文</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">一起修改她的故事貼文，讓情感更真實，說服力更強</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p2-badge">W6</div>
+        <div class="week-title-wrap">
+          <div class="week-title">製造互動：問答、限動、留言引導</div>
+          <span class="week-tag-inline p2-inline">信任</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">設計讓粉絲願意留言回應的互動型貼文，以及限動互動的設計邏輯</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">發出 1 篇互動型貼文（心理測驗或問題投票）＋ 1 則限動問答</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">分析她目前留言數少的原因，調整 CTA 語氣與引導方式</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p2-badge">W7</div>
+        <div class="week-title-wrap">
+          <div class="week-title">案例分享與見證素材整理</div>
+          <span class="week-tag-inline p2-inline">信任</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">整理過去個案回饋，設計「不硬銷售的見證型內容」結構</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">產出 1 篇個案故事貼文（匿名化處理）＋ 更新限動精選見證集</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">討論如何讓見證素材更有畫面感，拉高潛在客戶的代入感</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p2-badge">W8</div>
+        <div class="week-title-wrap">
+          <div class="week-title">打造私域入口：LINE 導流設計</div>
+          <span class="week-tag-inline p2-inline">信任</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">設計 IG 到 LINE 的導流路徑，規劃誘因（免費資源或限量體驗諮詢）</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">完成 LINE 歡迎訊息草稿，設計 1 個可導流的貼文 CTA</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">模擬客戶進入 LINE 後的第一印象，確保流程順暢有溫度</div>
+          </div>
+          <div class="body-cell full checkpoint-bar p2-check">
+            ✦ 第二階段驗收：至少有 3 篇信任型貼文發出，LINE 導流入口建立完成
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-tag p3-tag">階段三</span>
+      <span class="phase-tag-label">變現啟動</span>
+      <span class="phase-tag-weeks">Week 9 – 12</span>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p3-badge">W9</div>
+        <div class="week-title-wrap">
+          <div class="week-title">設計你的服務產品與定價</div>
+          <span class="week-tag-inline p3-inline">變現</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">梳理服務項目，設計從入門產品到旗艦服務的產品梯，讓客戶有進入的低門檻</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">完成「服務菜單」草稿，至少包含 1 個入門產品與 1 個主力服務</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">一起討論定價策略，幫她找到有自信開口說出的價格</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p3-badge">W10</div>
+        <div class="week-title-wrap">
+          <div class="week-title">寫出可以賣服務的貼文</div>
+          <span class="week-tag-inline p3-inline">變現</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">服務型貼文寫法（痛點 → 共鳴 → 解方 → CTA），學習不讓人覺得在推銷的表達方式</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">完成 1 篇服務介紹貼文 ＋ 1 篇限時優惠或稀缺感限動</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">修改她的服務貼文，讓價值感更清楚，不帶推銷壓迫感</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p3-badge">W11</div>
+        <div class="week-title-wrap">
+          <div class="week-title">處理詢問：LINE 諮詢對話練習</div>
+          <span class="week-tag-inline p3-inline">變現</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">設計體驗諮詢流程，學習如何在 LINE 對話中自然引導到成交</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">完成「體驗諮詢邀請話術模板」，並實際約到 1 位潛在客戶體驗諮詢</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">角色扮演諮詢對話，幫她練習開口報價不緊張</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card" onclick="toggle(this)">
+      <div class="week-header">
+        <div class="week-badge p3-badge">W12</div>
+        <div class="week-title-wrap">
+          <div class="week-title">覆盤 + 下一步計畫</div>
+          <span class="week-tag-inline p3-inline">變現</span>
+        </div>
+        <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="week-body">
+        <div class="body-grid">
+          <div class="body-cell full">
+            <div class="cell-label">本週重點</div>
+            <div class="cell-val">整體成果回顧、卡點分析，建立 12 週後可獨立運作的營運習慣</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">本週作業</div>
+            <div class="cell-val">完成「我的 IG 變現地圖」整理文件，記錄定位、內容策略與服務</div>
+          </div>
+          <div class="body-cell">
+            <div class="cell-label">視訊陪跑重點</div>
+            <div class="cell-val">12 週成果慶祝，討論是否升級繼續陪跑或轉換服務模式</div>
+          </div>
+          <div class="body-cell full checkpoint-bar p3-check">
+            ✦ 最終驗收：有完整服務菜單、至少 1 個成交紀錄、建立穩定的日常發文習慣
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">
+  <div class="footer-gold">每一步都有老師陪著你走</div>
+  <div class="footer-sub">
+    一對一視訊陪跑 · LINE 文字支持 · 每週作業批改 · 模板素材提供<br>
+    12 週後，你會擁有一個真正為你帶來收入的 IG
+  </div>
+</div>
+
+<script>
+function toggle(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
